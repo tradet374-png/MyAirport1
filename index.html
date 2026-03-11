@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<style>
+
+
+body{
+font-family:Arial, Helvetica, sans-serif;
+margin:0;
+background:#f4f6fb;
+color:#333;
+}
+
+header{
+background:#0d47a1;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+}
+
+header nav a{
+color:white;
+margin-left:20px;
+text-decoration:none;
+font-weight:bold;
+}
+
+.hero{
+background-image:url("image.png");
+background-size:cover;
+background-position:center;
+background-repeat:no-repeat;
+height:400px;
+display:flex;
+flex-direction:column;
+justify-content:left;
+align-items:left;
+color:black;
+text-align:center;
+}
+
+.section{
+padding:40px;
+text-align:center;
+}
+
+.search-box input{
+padding:10px;
+width:220px;
+margin:5px;
+border-radius:4px;
+border:1px solid #ccc;
+}
+
+.search-box button{
+padding:10px 20px;
+background:#0d47a1;
+color:white;
+border:none;
+border-radius:4px;
+cursor:pointer;
+}
+
+table{
+width:90%;
+margin:auto;
+border-collapse:collapse;
+margin-top:20px;
+}
+
+th{
+background:#0d47a1;
+color:white;
+padding:10px;
+}
+
+td{
+padding:10px;
+border:1px solid #ddd;
+}
+
+.on-time{
+color:green;
+font-weight:bold;
+}
+
+.delayed{
+color:red;
+font-weight:bold;
+}
+
+.boarding{
+color:orange;
+font-weight:bold;
+}
+
+footer{
+text-align:center;
+padding:20px;
+background:#0d47a1;
+color:white;
+margin-top:40px;
+}
+
+.dark-mode{
+background:#121212;
+color:white;
+}
+
+.dark-mode table{
+color:white;
+}
+
+.toggle{
+background:white;
+color:#0d47a1;
+border:none;
+padding:8px 15px;
+border-radius:4px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+ 
+
+<header>
+
+<h2>✈ Global Airport</h2>
+
+<nav>
+<a href="#">Home</a>
+<a href="#search">Search</a>
+<a href="#flights">Flights</a>
+<button class="toggle" onclick="toggleDark()">Dark Mode</button>
+</nav>
+
+</header>
+
+
+<section class="hero">
+<h1>Global Flight Information Center</h1>
+<p>Check airport flights quickly and easily</p>
+</section>
+
+
+<section id="search" class="section">
+
+<h2>Search Flight</h2>
+
+<div class="search-box">
+<input type="text" id="flightInput" placeholder="Flight Number (e.g. GA101)">
+<button onclick="searchFlight()">Search</button>
+<button onclick="loadFlights()">Show All</button>
+</div>
+
+</section>
+
+
+<section id="flights" class="section">
+
+<h2>Flight Results</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>Flight</th>
+<th>From</th>
+<th>To</th>
+<th>Date</th>
+<th>Departure</th>
+<th>Arrival</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody id="flightTable"></tbody>
+
+</table>
+
+</section>
+
+
+<section class="section">
+
+<h2>About Global Airport</h2>
+<p>
+Global Airport provides real-time airport information, flight schedules,
+and travel updates to help passengers stay informed.
+</p>
+
+</section>
+
+
+<section class="section">
+
+<h2>Contact</h2>
+<p>Email: support@globalairport.com</p>
+<p>Phone: +1 555 987 6543</p>
+
+</section>
+
+
+<footer>
+© 2026 Global Airport | All Rights Reserved
+</footer>
+
+
+<script>
+
+const flights=[
+
+{flight:"GA101",from:"New York",to:"London",date:"2026-06-15",dep:"08:30",arr:"20:45",status:"On Time"},
+{flight:"GA205",from:"Paris",to:"Sydney",date:"2026-06-15",dep:"10:15",arr:"22:00",status:"Delayed"},
+{flight:"GA330",from:"Dubai",to:"Tokyo",date:"2026-06-15",dep:"14:45",arr:"23:55",status:"Boarding"},
+{flight:"GA410",from:"Delhi",to:"Singapore",date:"2026-06-16",dep:"09:00",arr:"15:30",status:"On Time"},
+{flight:"GA500",from:"Berlin",to:"Toronto",date:"2026-06-16",dep:"11:20",arr:"19:10",status:"Delayed"}
+
+];
+
+
+function loadFlights(){
+
+const table=document.getElementById("flightTable");
+table.innerHTML="";
+
+flights.forEach(f=>{
+
+table.innerHTML+=`
+
+<tr>
+<td>${f.flight}</td>
+<td>${f.from}</td>
+<td>${f.to}</td>
+<td>${f.date}</td>
+<td>${f.dep}</td>
+<td>${f.arr}</td>
+<td class="${f.status.toLowerCase().replace(' ','-')}">${f.status}</td>
+</tr>
+
+`;
+
+});
+
+}
+
+
+function searchFlight(){
+
+const input=document.getElementById("flightInput").value.toUpperCase();
+
+const table=document.getElementById("flightTable");
+table.innerHTML="";
+
+const result=flights.filter(f=>f.flight.includes(input));
+
+if(result.length===0){
+table.innerHTML="<tr><td colspan='7'>No flight found</td></tr>";
+return;
+}
+
+result.forEach(f=>{
+
+table.innerHTML+=`
+
+<tr>
+<td>${f.flight}</td>
+<td>${f.from}</td>
+<td>${f.to}</td>
+<td>${f.date}</td>
+<td>${f.dep}</td>
+<td>${f.arr}</td>
+<td class="${f.status.toLowerCase().replace(' ','-')}">${f.status}</td>
+</tr>
+
+`;
+
+});
+
+}
+
+
+function toggleDark(){
+document.body.classList.toggle("dark-mode");
+}
+
+loadFlights();
+
+</script>
+
+</body>
+</html>
+```
